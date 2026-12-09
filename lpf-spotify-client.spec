@@ -11,7 +11,7 @@
 
 Name:           lpf-spotify-client
                 # Upstream spotify version, verbatim.
-Version:        1.3.8.620
+Version:        1.3.12.2781
 Release:        1%{?dist}
 Summary:        Spotify music player native client package bootstrap
 
@@ -83,6 +83,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 
 %changelog
+* Wed Dec 09 2026 Sérgio Basto <sergio@serjux.com> - 1.3.12.2781-1
+- Update to 1.3.12.2781.g1dd5c256
+
 * Tue Nov 10 2026 Sérgio Basto <sergio@serjux.com> - 1.3.8.620-1
 - Update to 1.3.8.620.g39b276d5
 
