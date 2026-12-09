@@ -32,19 +32,9 @@ current_version = match.group(1)
 match = re.search(r'^Source2:.*spotify-client_(\S+)[.]g', spec, re.MULTILINE)
 current_version2 = match.group(1)
 
-headers = {
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.5",
-    "Accept-Encoding": "gzip, deflate, br, zstd",
-    "Connection": "keep-alive",
-    "Sec-Fetch-Dest": "document",
-    "Sec-Fetch-Mode": "navigate",
-    "Sec-Fetch-Site": "cross-site",
-}
 url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/"
-html = requests.get(url , headers=headers)
-print(html.headers, "\n")
+html = requests.get(url)
+# print(html.headers, "\n")
 regexp = re.compile(r'spotify-client_(\d{1,2}[.]\d{1,2}[.]\d{1,3}[.]\d{1,4})([.].*)')
 
 str_mx = re.compile('href="(spotify-client.*?i386.deb)"')
@@ -55,10 +45,27 @@ deb32 = res[-1]
 
 str_mx2 = re.compile('href="(spotify-client.*?amd64.deb)"')
 res2 = str_mx2.findall(html.text)
-print (res2)
+#print (res2)
+
 #print (res2[-1])
-deb64 = res2[-1]
-(version64, minor64) = regexp.findall(deb64)[0]
+#deb64 = res2[-1]
+#(version64, minor64) = regexp.findall(deb64)[0]
+
+deb64 = ''
+version_max = (0,)
+
+for deb in res2:
+    version, minor = regexp.findall(deb)[0]
+    version_tuple = tuple(map(int, version.split('.')))
+    #print(version, minor, version_tuple)
+
+    if version_tuple > version_max:
+        deb64 = deb
+        version_max = version_tuple
+        version64 = version
+        minor64 = minor
+
+
 #print ("Version amd64: %s %s %s" % (deb64, version64, minor64))
 print("Current i686 version: %s " % (current_version2))
 print("Latest  i686 version: %s \n" % (version32))
